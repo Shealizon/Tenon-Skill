@@ -1,0 +1,4 @@
+interface:
+  display_name: "Tenon"
+  short_description: "带科研用户安装 Lean 证明框架，运行示例并按需开启证明面板"
+  default_prompt: "请用 $tenon 帮我准备证明环境，先跑一个不调用模型的小例子。"

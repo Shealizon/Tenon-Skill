@@ -1,0 +1,66 @@
+"""Exercise a fresh install without a model or the user's run directory."""
+
+import argparse
+import json
+import os
+import signal
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+from urllib.request import urlopen
+
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/tenon/scripts/bootstrap.py"
+
+
+def check(panel):
+    with tempfile.TemporaryDirectory(prefix="tenon test ") as tmp:
+        env = dict(os.environ, TENON_SKILL_HOME=tmp, TENON_HOME=str(Path(tmp) / "research"))
+
+        def invoke(*args):
+            result = subprocess.run(
+                [sys.executable, SCRIPT, *args],
+                cwd=tmp,
+                env=env,
+                text=True,
+                stdout=subprocess.PIPE,
+                check=True,
+            )
+            return json.loads(result.stdout)
+
+        assert not invoke("check")["packages"]
+        base = invoke("core")
+        assert set(base["packages"]) == {"tenon-lean"}
+        assert invoke("core")["packages"] == base["packages"]
+        assert any(t["name"] == "proof.edit" for t in invoke("cli", "tools", "--all", "--json"))
+        if not base["installed_in_elan"]:
+            raise SystemExit("The smoke test requires the pinned Lean toolchain in Elan.")
+        invoke("lean")
+        demo = invoke("demo")
+        assert demo["accepted"] and demo["declarations"] == ["Demo.addZero"]
+        assert not Path(env["TENON_HOME"]).exists()
+        target = ["--home", demo["home"], "--run", demo["id"]]
+        result = invoke("cli", "delivery", "show", *target, "--json")
+        assert result["accepted"] and result["counts"]["proved"] == 1
+        print("Core-only proof passed")
+        if not panel:
+            return
+        assert set(invoke("panel")["packages"]) == {"tenon-lean", "tenon-panel"}
+        server = invoke("cli", "monitor", *target, "--detach", "--json")
+        try:
+            assert urlsplit(server["url"]).hostname == "127.0.0.1"
+            address = urljoin(server["url"], "/api/runs/" + demo["id"])
+            with urlopen(address, timeout=15) as response:
+                view = json.load(response)
+            assert view["id"] == demo["id"] and not view.get("interactive")
+            assert view["delivery"]["accepted"] and view["state"] == "completed"
+            print("Read-only panel loaded the same completed project")
+        finally:
+            os.kill(int(server["pid"]), signal.SIGTERM)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--panel", action="store_true", help="also install and check Tenon Panel")
+    check(parser.parse_args().panel)
