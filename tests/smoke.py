@@ -46,7 +46,9 @@ def check(panel):
         print("Core-only proof passed")
         if not panel:
             return
-        assert set(invoke("panel")["packages"]) == {"tenon-lean", "tenon-panel"}
+        installed = invoke("panel")["packages"]
+        assert installed == {"tenon-lean": "0.18.0", "tenon-panel": "0.18.1"}
+        assert invoke("panel")["packages"] == installed
         server = invoke("cli", "monitor", *target, "--detach", "--json")
         try:
             assert urlsplit(server["url"]).hostname == "127.0.0.1"

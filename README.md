@@ -2,7 +2,7 @@
 
 **让 Codex 等智能体带你完成第一个 Lean 证明。** 你提供题面、论文或已有工程，智能体负责检查环境、下载 [Tenon](https://github.com/Shealizon/Tenon)、核对证明结果，并在你需要时接入[可视化面板](https://github.com/Shealizon/Tenon-Panel)。
 
-[项目总览](https://github.com/users/Shealizon/projects/1) · [Skill 文件](skills/tenon/SKILL.md) · [环境与连接](skills/tenon/references/setup.md) · [Agent 操作手册](skills/tenon/references/agent.md)
+[仓库合集](https://github.com/stars/Shealizon/lists/tenon) · [Skill 文件](skills/tenon/SKILL.md) · [环境与连接](skills/tenon/references/setup.md) · [Agent 操作手册](skills/tenon/references/agent.md)
 
 ## 只需发给智能体一句话
 
@@ -54,7 +54,7 @@ python3 skills/tenon/scripts/bootstrap.py cli monitor --home "$home" --run "$id"
 | [面板 HTTP API](https://github.com/Shealizon/Tenon-Panel/blob/main/docs/API.md) | 本地服务、运行快照、分页、Lean 库和交互操作 |
 | [可执行示例](skills/tenon/scripts/demo.py) | 用本地 Session 读取草稿、试检、提交和核对交付 |
 
-[对比实验](https://github.com/Shealizon/Tenon/tree/main/docs/benchmarks)收录不同规模问题的交付率、时间和用量。三维挂谷猜想的 Lean 源码将在独立仓库发布后链接到这里。
+[对比实验](https://github.com/Shealizon/Tenon/tree/main/docs/benchmarks)收录不同规模问题的交付率、时间和用量。可在浏览器中[回放三维挂谷猜想的前置对话和证明过程](https://shealizon.github.io/Tenon-Panel/examples/kakeya/?panel=intro)，或下载[独立 Lean 工程](https://github.com/Shealizon/Kakeya-Lean)复核。
 
 ## 验证安装流程
 

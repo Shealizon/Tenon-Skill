@@ -12,24 +12,26 @@ import tempfile
 import venv
 from pathlib import Path
 
-VERSION = "0.18.0"
+CORE_VERSION = "0.18.0"
 TOOLCHAIN = "leanprover/lean4:v4.35.0"
 # Each code revision is independent of subsequent documentation edits.
 RELEASES = {
     "tenon-lean": (
         "Tenon",
+        CORE_VERSION,
         "feb10d17416d9a0015020843ff5cbbc818a19291",
         "0575a61dac884444dbc510ed5810f61169feb17ab30798ca20ca02a6fe861393",
     ),
     "tenon-panel": (
         "Tenon-Panel",
-        "d30f231ac75996000b6635d9a8de9255288c0096",
-        "dac52762124789a1dce4caf21c88867b93bc09d1b8bc62f30248470a5d0c4d87",
+        "0.18.1",
+        "a49aacc636bb780fd4111aeaaa8c9a1501e1bbc0",
+        "94e7e6e2c9e1b917446e56bb7b12c8242e08e3d7dd92179e54df298ff6cea388",
     ),
 }
 DATA = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
 ROOT = Path(os.environ.get("TENON_SKILL_HOME") or DATA / "tenon-skill").expanduser().absolute()
-ENV = ROOT / ("venv-" + VERSION)
+ENV = ROOT / ("venv-" + CORE_VERSION)
 BIN = ENV / "bin"
 PYTHON = BIN / "python"
 TENON = BIN / "tenon"
@@ -103,8 +105,8 @@ def install(panel=False):
         venv.create(ENV, with_pip=True)
     required = ["tenon-lean"] + (["tenon-panel"] if panel else [])
     for package in required:
-        repo, rev, digest = RELEASES[package]
-        if packages().get(package) != VERSION:
+        repo, version, rev, digest = RELEASES[package]
+        if packages().get(package) != version:
             url = f"https://codeload.github.com/Shealizon/{repo}/zip/{rev}#sha256={digest}"
             run(
                 [
@@ -120,7 +122,7 @@ def install(panel=False):
                 ],
                 stdout=sys.stderr,
             )
-        if packages().get(package) != VERSION:
+        if packages().get(package) != version:
             raise RuntimeError(f"{package} 版本未通过检查")
     if not json.loads(captured([TENON, "tools", "--all", "--json"])):
         raise RuntimeError("未读到 Tenon 工具目录")
