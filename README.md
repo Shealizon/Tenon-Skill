@@ -1,65 +1,103 @@
 # Tenon Skill
 
-**让 Codex 等智能体带你完成第一个 Lean 证明。** 你提供题面、论文或已有工程，智能体负责检查环境、下载 [Tenon](https://github.com/Shealizon/Tenon)、核对证明结果，并在你需要时接入[可视化面板](https://github.com/Shealizon/Tenon-Panel)。
+[简体中文](README.zh-CN.md)
 
-[仓库合集](https://github.com/stars/Shealizon/lists/tenon) · [Skill 文件](skills/tenon/SKILL.md) · [环境与连接](skills/tenon/references/setup.md) · [Agent 操作手册](skills/tenon/references/agent.md)
+**Tenon Skill lets you use [Tenon](https://github.com/Shealizon/Tenon), a multi-agent Lean 4 proof framework, from your existing coding agent.** Paste this request into Codex or another agent that can run commands on your computer.
 
-## 只需发给智能体一句话
-
-在能操作本机的 Codex 或其他智能体里粘贴下面这段话。
-
-> 请安装 https://github.com/Shealizon/Tenon-Skill/tree/main/skills/tenon 里的 Tenon Skill。直接阅读安装后的 SKILL.md，检查我的环境，先完成一个不调用模型的本地 Lean 示例。面板等我需要再装。
-
-首次安装需要 macOS 或 Linux、Python 3.9 及以上版本，以及下载依赖的网络。智能体会检查已有工具，在独立环境安装核心，准备 Lean 4.35.0 和 Lake，再用 `rfl` 证明自然数满足 `n + 0 = n`。看到 `Demo.addZero` 和 `accepted=true` 时，证明已完成核验。
-
-## 接下来可以这样说
-
-| 想做的事 | 对智能体说 |
-| --- | --- |
-| 查看刚才的证明 | 「打开刚才那个示例的只读面板，带我找到 Lean 代码。」 |
-| 从自己的问题开始 | 「$tenon 帮我把下面的问题整理成 Lean 命题。先列出假设和证明路线，等我确认再调用模型。」 |
-| 使用论文和项目 | 「只做论文中的定理 2，使用当前 Lake 工程作为背景，保留原文件。」 |
-| 控制自动协作 | 「使用已配置的连接，先给 20 轮响应、两个模型并发名额。启动后告诉我怎么查看进度。」 |
-| 继续已有任务 | 「找出上次的运行，检查受阻原因和剩余预算，保留已证的引理。」 |
-| 核对交付 | 「列出原目标、实际用到的引理和 Lean 核验结果。告诉我还有哪些陈述需要人工复核。」 |
-
-示例保存在单独的数据目录，重开面板时让智能体使用之前返回的 `home` 和 `id`。正式项目可以使用已登录的 Codex CLI，或在交互面板配置 API 连接。自动运行会使用所选模型的额度。
-
-## 安装到支持 Skills 的客户端
-
-Codex 用户可以通过内置 Skill Installer 安装 [skills/tenon](https://github.com/Shealizon/Tenon-Skill/tree/main/skills/tenon)。也可把这个子目录放入用户级 `~/.agents/skills/tenon` 或项目级 `.agents/skills/tenon`。再次打开会话后输入 `$tenon` 即可使用。[Codex 技能目录说明](https://developers.openai.com/codex/skills/)
-
-其他本机智能体可以直接读取 [SKILL.md](skills/tenon/SKILL.md)，从该目录解析 `scripts/` 与 `references/`。从仓库根目录可分步执行以下命令。
-
-```sh
-python3 skills/tenon/scripts/bootstrap.py check
-python3 skills/tenon/scripts/bootstrap.py core
-python3 skills/tenon/scripts/bootstrap.py lean
-python3 skills/tenon/scripts/bootstrap.py demo
+```text
+Install skills/tenon from https://github.com/Shealizon/Tenon-Skill. Check my setup and run the local Lean demo without calling a model. Ask me before installing the panel.
 ```
 
-`check` 只探测环境。`core` 和 `panel` 分开安装，固定对应的 GitHub 提交并校验下载摘要。`lean` 复用或安装指定工具链。`demo` 在独立目录中创建并核验一个新项目。需要面板时将下面的 `home` 和 `id` 换成示例输出的对应值。
+The demo proves `n + 0 = n` for every natural number `n` using `rfl`. Look for **`Demo.addZero`** and **`"accepted": true`** in the result. Tenon runs this proof locally without using model credits.
+
+- **Install only what you need.** Your agent checks for existing tools, sets up Tenon and Lean, and adds [Tenon Panel](https://github.com/Shealizon/Tenon-Panel) when you want to explore the proof graph.
+- **Choose the scope and budget.** Give your agent a problem, a TeX paper or an existing Lake project. You can ask it to work on a single theorem, check the assumptions with you and limit how many model requests run at once.
+- **Pick up where you left off.** Your agent can reopen a run, find the lemma holding up several proofs and show you which Lean declarations passed verification.
+
+[Tenon repositories](https://github.com/stars/Shealizon/lists/tenon) · [Watch the 3D Kakeya proof](https://shealizon.github.io/Tenon-Panel/examples/kakeya/?opening=home&play=1) · [Lean source](https://github.com/Shealizon/Kakeya-Lean) · [Benchmarks](https://github.com/Shealizon/Tenon/tree/main/docs/benchmarks)
+
+## What to ask next
+
+| Your goal | Message to your agent |
+| --- | --- |
+| Inspect the demo | Open the demo in the read-only panel and show me the proof of `Demo.addZero`. |
+| Formalize a problem | Turn my question into a Lean statement. Show me the assumptions and the proof plan before starting an automated run. |
+| Prove part of a paper | Prove only Theorem 2 in `paper.tex`. Work in a copy of my current Lake project. |
+| Set a budget | Use my configured model. Allow up to 20 successful responses and two concurrent requests. Show me how to follow the run. |
+| Resume a project | Find my last run. Check what blocked it and how much budget remains before resuming. |
+| Review the result | Match each original claim to its Lean declaration and the lemmas it uses. Flag any statements that still need checking against the paper. |
+
+For automated runs, use a signed-in Codex CLI or add an API connection in the interactive panel under **Pilot settings → Model connections** (Pilot 设置 → 模型连接). Select the connection and model under **Default model** (默认模型). Tenon sends the relevant material to that provider and uses your model allowance. See [setup and model connections](skills/tenon/references/setup.md).
+
+## Install the skill in your client
+
+In Codex, ask Skill Installer to install [skills/tenon](https://github.com/Shealizon/Tenon-Skill/tree/main/skills/tenon). You can also copy that directory to `~/.agents/skills/tenon` for all your projects or `.agents/skills/tenon` for one project. Open a new chat and type `$tenon` to invoke it. See [Codex skills](https://developers.openai.com/codex/skills/).
+
+Other local agents can read [SKILL.md](skills/tenon/SKILL.md) directly. Keep `scripts/` and `references/` beside it.
+
+## Run the demo yourself
+
+Use macOS or Linux with Git, Python 3.9 or later and an internet connection for the initial downloads. Run the steps in the same terminal.
+
+### 1. Download the skill and check your setup
 
 ```sh
-python3 skills/tenon/scripts/bootstrap.py panel
-python3 skills/tenon/scripts/bootstrap.py cli monitor --home "$home" --run "$id" --detach --json
+git clone https://github.com/Shealizon/Tenon-Skill.git
+cd Tenon-Skill
+setup=skills/tenon/scripts/bootstrap.py
+python3 "$setup" check
 ```
 
-## 面向 Agent 的接口
+`check` lists the tools it finds. The installer keeps its Python environment separate from your existing projects.
 
-| 入口 | 内容 |
+### 2. Install the core and verify a proof
+
+```sh
+python3 "$setup" core
+python3 "$setup" lean
+demo=$(python3 "$setup" demo)
+printf '%s\n' "$demo"
+```
+
+`core` installs Tenon 0.18.0. `lean` reuses or installs Lean 4.35.0 and Lake through Elan. Each `demo` creates a new run in a separate demo directory. The result includes the data directory (`home`) and run ID (`id`). Once you see `"accepted": true`, save these values in your shell to reopen the same proof.
+
+```sh
+home=$(python3 -c 'import json, sys; print(json.loads(sys.argv[1])["home"])' "$demo")
+id=$(python3 -c 'import json, sys; print(json.loads(sys.argv[1])["id"])' "$demo")
+```
+
+### 3. Open the proof graph when you want it
+
+```sh
+python3 "$setup" panel
+python3 "$setup" cli monitor --home "$home" --run "$id" --open
+```
+
+The panel opens the demo in read-only mode. Press Ctrl+C in the terminal to stop the local server. The saved proof stays available. For a new project with Pilot, run `python3 "$setup" cli monitor --interactive --open`.
+
+The installer pins the core and the optional panel (0.18.1) to specific GitHub commits and verifies each download against its SHA-256 digest.
+
+## Integrate another agent
+
+Use `python3 "$setup" cli` to run Tenon in the managed environment. After step 2 you can inspect the available tools and check the demo result directly.
+
+```sh
+python3 "$setup" cli tools --all --json
+python3 "$setup" cli delivery show --home "$home" --run "$id" --json
+```
+
+| Resource | What you can do |
 | --- | --- |
-| [CLI](https://github.com/Shealizon/Tenon/blob/main/docs/CLI.md) | 命令、输入、运行状态、退出码、预算、暂停和恢复 |
-| [Python 与角色 API](https://github.com/Shealizon/Tenon/blob/main/docs/API.md) | 工具发现、权限、参数、版本冲突、事件和验收 |
-| [面板 HTTP API](https://github.com/Shealizon/Tenon-Panel/blob/main/docs/API.md) | 本地服务、运行快照、分页、Lean 库和交互操作 |
-| [可执行示例](skills/tenon/scripts/demo.py) | 用本地 Session 读取草稿、试检、提交和核对交付 |
+| [Agent guide](skills/tenon/references/agent.md) | Choose an input, set limits, recover a run and check acceptance. |
+| [CLI](https://github.com/Shealizon/Tenon/blob/main/docs/CLI.md) | Follow events, inspect status and handle exit codes. |
+| [Python and role API](https://github.com/Shealizon/Tenon/blob/main/docs/API.md) | Discover tools, request role permissions and handle concurrent edits. |
+| [Runnable example](skills/tenon/scripts/demo.py) | Use a Python `Session` to read, check and submit a proof, then inspect the result. |
+| [Panel HTTP API](https://github.com/Shealizon/Tenon-Panel/blob/main/docs/API.md) | Read run snapshots, page through events and retrieve verified Lean source. |
 
-[对比实验](https://github.com/Shealizon/Tenon/tree/main/docs/benchmarks)收录不同规模问题的交付率、时间和用量。可在浏览器中[从主界面回放三维挂谷猜想的选题、委托和证明过程](https://shealizon.github.io/Tenon-Panel/examples/kakeya/?opening=home&play=1)，或下载[独立 Lean 工程](https://github.com/Shealizon/Kakeya-Lean)复核。
+## Test the installer
 
-## 验证安装流程
+From the repository root, run `python3 tests/smoke.py` with Lean 4.35.0 already installed through Elan. The test installs the core in a temporary directory and checks the proof. Add `--panel` to install the panel afterwards and verify that it loads the same completed run.
 
-维护者可运行 `python3 tests/smoke.py`。测试在临时目录下载核心并验收本地证明，要求 Elan 已安装 Lean 4.35.0。加 `--panel` 会在证明完成后安装面板，核对只读页面使用同一份结果。
-
-## 许可证
+## License
 
 [MIT](LICENSE)
