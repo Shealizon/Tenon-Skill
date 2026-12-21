@@ -54,7 +54,7 @@ python3 skills/tenon/scripts/bootstrap.py cli monitor --home "$home" --run "$id"
 | [面板 HTTP API](https://github.com/Shealizon/Tenon-Panel/blob/main/docs/API.md) | 本地服务、运行快照、分页、Lean 库和交互操作 |
 | [可执行示例](skills/tenon/scripts/demo.py) | 用本地 Session 读取草稿、试检、提交和核对交付 |
 
-[对比实验](https://github.com/Shealizon/Tenon/tree/main/docs/benchmarks)收录不同规模问题的交付率、时间和用量。可在浏览器中[回放三维挂谷猜想的前置对话和证明过程](https://shealizon.github.io/Tenon-Panel/examples/kakeya/?panel=intro)，或下载[独立 Lean 工程](https://github.com/Shealizon/Kakeya-Lean)复核。
+[对比实验](https://github.com/Shealizon/Tenon/tree/main/docs/benchmarks)收录不同规模问题的交付率、时间和用量。可在浏览器中[从主界面回放三维挂谷猜想的选题、委托和证明过程](https://shealizon.github.io/Tenon-Panel/examples/kakeya/?opening=home&play=1)，或下载[独立 Lean 工程](https://github.com/Shealizon/Kakeya-Lean)复核。
 
 ## 验证安装流程
 
