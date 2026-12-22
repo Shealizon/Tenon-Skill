@@ -24,9 +24,9 @@ RELEASES = {
     ),
     "tenon-panel": (
         "Tenon-Panel",
-        "0.18.1",
-        "a49aacc636bb780fd4111aeaaa8c9a1501e1bbc0",
-        "94e7e6e2c9e1b917446e56bb7b12c8242e08e3d7dd92179e54df298ff6cea388",
+        "0.18.2",
+        "60d23270b5dd509f09d7b7cdb076a75508db9ccb",
+        "7dd7c02431bd9916b44f07216ec62105c9433bf550b0a0f8a5d1a163156686c2",
     ),
 }
 DATA = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
