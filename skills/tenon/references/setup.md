@@ -5,7 +5,7 @@
 `check` 是只读探测。`existing_cli` 是当前 PATH 中的命令，`managed` 是 Skill 托管的 Python 环境，`packages` 只列后者。`installed_in_elan` 表示指定版本是否已注册，缺少 Elan 时为 `null`。检测到 Codex 可执行文件后仍要核对登录状态。
 
 - 已在使用某个项目或虚拟环境，先用原环境的 `tenon tools --all --json` 和 `tenon list --json` 确认接口与数据目录。继续用原命令。当前环境可用时无需重装或迁移。`cli` 子命令始终指向托管环境。
-- 默认托管目录为 `${XDG_DATA_HOME:-$HOME/.local/share}/tenon-skill`。可指定 `TENON_SKILL_HOME` 使用独立位置。`core` 与 `panel` 从 Shealizon 的 GitHub 公开仓库下载固定提交，pip 校验归档摘要，在同一环境安装核心 0.18.0 和可选面板 0.18.2。首次构建还需获取构建依赖。重复安装会复用相同版本。
+- 默认托管目录为 `${XDG_DATA_HOME:-$HOME/.local/share}/tenon-skill`。可指定 `TENON_SKILL_HOME` 使用独立位置。`core` 与 `panel` 从 Shealizon 的 GitHub 公开仓库下载固定提交，pip 校验归档摘要，在同一环境安装核心 0.18.0 和可选面板 0.18.3。首次构建还需获取构建依赖。重复安装会复用相同版本。
 - 面板默认显示英文，顶栏的「中文」和「EN」可以切换语言。分享项目链接时可用 `lang=zh-CN` 或 `lang=en` 指定显示语言，保留链接的其他查询参数。
 - 核心默认在 `${XDG_STATE_HOME:-$HOME/.local/state}/tenon` 管理研究项目。演示单独放在托管目录的 `demo` 下，每次执行 `demo` 都新建一个运行。保留项目数据，更新环境与清理数据分开处理。
 - 若本机已有可用的 Lean 和 Lake 且版本匹配，可以直接跳到示例。`lean` 会复用 Elan 管理的 4.35.0，缺少时通过 [Elan](https://github.com/leanprover/elan) 安装指定工具链，保持默认工具链与 shell 配置不变。工具链下载不是模型请求。

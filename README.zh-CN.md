@@ -75,7 +75,7 @@ python3 "$setup" cli monitor --home "$home" --run "$id" --open
 
 浏览器会以只读方式打开刚才的示例。面板默认显示英文，点顶栏的「中文」切换为简体中文，点「EN」切回英文。在终端按 Ctrl+C 即可关闭本地服务，证明仍保存在原目录中。想和 Pilot 一起开始新项目时，运行 `python3 "$setup" cli monitor --interactive --open`。
 
-安装脚本分别锁定核心和可选面板（0.18.2）的 GitHub 提交，并核对下载文件的 SHA-256 摘要。
+安装脚本分别锁定核心和可选面板（0.18.3）的 GitHub 提交，并核对下载文件的 SHA-256 摘要。
 
 ## 接入其他 Agent
 

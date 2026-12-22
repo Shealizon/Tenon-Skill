@@ -75,7 +75,7 @@ python3 "$setup" cli monitor --home "$home" --run "$id" --open
 
 The panel opens the demo in read-only mode. It starts in English. Choose **中文** in the header to switch to Simplified Chinese or **EN** to switch back. Press Ctrl+C in the terminal to stop the local server. The saved proof stays available. For a new project with Pilot, run `python3 "$setup" cli monitor --interactive --open`.
 
-The installer pins the core and the optional panel (0.18.2) to specific GitHub commits and verifies each download against its SHA-256 digest.
+The installer pins the core and the optional panel (0.18.3) to specific GitHub commits and verifies each download against its SHA-256 digest.
 
 ## Integrate another agent
 
