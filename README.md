@@ -27,7 +27,7 @@ The demo proves `n + 0 = n` for every natural number `n` using `rfl`. Look for *
 | Resume a project | Find my last run. Check what blocked it and how much budget remains before resuming. |
 | Review the result | Match each original claim to its Lean declaration and the lemmas it uses. Flag any statements that still need checking against the paper. |
 
-For automated runs, use a signed-in Codex CLI or add an API connection in the interactive panel under **Pilot settings → Model connections** (Pilot 设置 → 模型连接). Select the connection and model under **Default model** (默认模型). Tenon sends the relevant material to that provider and uses your model allowance. See [setup and model connections](skills/tenon/references/setup.md).
+For automated runs, use a signed-in Codex CLI or add an API connection in the interactive panel under **Settings → Accounts & models**. Open **Model defaults** to select your connection and model. Tenon sends the relevant material to that provider and uses your model allowance. See [setup and model connections](skills/tenon/references/setup.md).
 
 ## Install the skill in your client
 
@@ -59,7 +59,7 @@ demo=$(python3 "$setup" demo)
 printf '%s\n' "$demo"
 ```
 
-`core` installs Tenon 0.18.0. `lean` reuses or installs Lean 4.35.0 and Lake through Elan. Each `demo` creates a new run in a separate demo directory. The result includes the data directory (`home`) and run ID (`id`). Once you see `"accepted": true`, save these values in your shell to reopen the same proof.
+`core` installs Tenon 0.21.0. `lean` reuses or installs Lean 4.35.0 and Lake through Elan. Each `demo` creates a new run in a separate demo directory. The result includes the data directory (`home`) and run ID (`id`). Once you see `"accepted": true`, save these values in your shell to reopen the same proof.
 
 ```sh
 home=$(python3 -c 'import json, sys; print(json.loads(sys.argv[1])["home"])' "$demo")
@@ -73,9 +73,9 @@ python3 "$setup" panel
 python3 "$setup" cli monitor --home "$home" --run "$id" --open
 ```
 
-The panel opens the demo in read-only mode. It starts in English. Choose **中文** in the header to switch to Simplified Chinese or **EN** to switch back. Press Ctrl+C in the terminal to stop the local server. The saved proof stays available. For a new project with Pilot, run `python3 "$setup" cli monitor --interactive --open`.
+The panel opens the demo in read-only mode. On first use, the panel follows your browser language. Open **Settings** to switch between English and Simplified Chinese. Press Ctrl+C in the terminal to stop the local server. The saved proof stays available. For a new project with Pilot, run `python3 "$setup" cli monitor --interactive --open`.
 
-The installer pins the core and the optional panel (0.18.3) to specific GitHub commits and verifies each download against its SHA-256 digest.
+The installer pins the core and the optional panel (0.21.0) to specific GitHub commits and verifies each download against its SHA-256 digest.
 
 ## Integrate another agent
 

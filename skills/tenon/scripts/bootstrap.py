@@ -12,21 +12,21 @@ import tempfile
 import venv
 from pathlib import Path
 
-CORE_VERSION = "0.18.0"
+CORE_VERSION = "0.21.0"
 TOOLCHAIN = "leanprover/lean4:v4.35.0"
 # Each code revision is independent of subsequent documentation edits.
 RELEASES = {
     "tenon-lean": (
         "Tenon",
         CORE_VERSION,
-        "feb10d17416d9a0015020843ff5cbbc818a19291",
-        "0575a61dac884444dbc510ed5810f61169feb17ab30798ca20ca02a6fe861393",
+        "0879e07792863679cfc7b4bd1a0fbcf62d81d0f0",
+        "8599c111a562a09549c75078f04c3c5f1934f9d7c4f6cce59ff05a5e411b73ab",
     ),
     "tenon-panel": (
         "Tenon-Panel",
-        "0.18.3",
-        "94f52e1057695e09eb365b88cce97edd8c998389",
-        "c3435f1d707d80e9ee5219e8d3ef44550d9430d5048ceded088a33e964184b06",
+        "0.21.0",
+        "371973fb0a0a59a5a3848a7ba8ecabe3c4036097",
+        "5ead5a470032dbb0cdd67ccbe2e276b2295cf161b6d1f09e5aa9176b55d634dd",
     ),
 }
 DATA = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")

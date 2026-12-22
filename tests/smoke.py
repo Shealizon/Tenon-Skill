@@ -47,15 +47,15 @@ def check(panel):
         if not panel:
             return
         installed = invoke("panel")["packages"]
-        assert installed == {"tenon-lean": "0.18.0", "tenon-panel": "0.18.3"}
+        assert installed == {"tenon-lean": "0.21.0", "tenon-panel": "0.21.0"}
         assert invoke("panel")["packages"] == installed
         server = invoke("cli", "monitor", *target, "--detach", "--json")
         try:
             assert urlsplit(server["url"]).hostname == "127.0.0.1"
             with urlopen(server["url"], timeout=15) as response:
                 html = response.read().decode("utf-8")
-            assert '<html lang="en">' in html and 'id="language"' in html
-            for asset in ("i18n.js", "locale.css", "translate.js"):
+            assert '<html lang="en">' in html and 'src="/panel.js"' in html
+            for asset in ("panel.js", "i18n.js", "locale.css", "budget.js"):
                 with urlopen(urljoin(server["url"], "/" + asset), timeout=15) as response:
                     assert response.status == 200 and response.read()
             address = urljoin(server["url"], "/api/runs/" + demo["id"])

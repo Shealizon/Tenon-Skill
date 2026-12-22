@@ -5,8 +5,8 @@
 `check` 是只读探测。`existing_cli` 是当前 PATH 中的命令，`managed` 是 Skill 托管的 Python 环境，`packages` 只列后者。`installed_in_elan` 表示指定版本是否已注册，缺少 Elan 时为 `null`。检测到 Codex 可执行文件后仍要核对登录状态。
 
 - 已在使用某个项目或虚拟环境，先用原环境的 `tenon tools --all --json` 和 `tenon list --json` 确认接口与数据目录。继续用原命令。当前环境可用时无需重装或迁移。`cli` 子命令始终指向托管环境。
-- 默认托管目录为 `${XDG_DATA_HOME:-$HOME/.local/share}/tenon-skill`。可指定 `TENON_SKILL_HOME` 使用独立位置。`core` 与 `panel` 从 Shealizon 的 GitHub 公开仓库下载固定提交，pip 校验归档摘要，在同一环境安装核心 0.18.0 和可选面板 0.18.3。首次构建还需获取构建依赖。重复安装会复用相同版本。
-- 面板默认显示英文，顶栏的「中文」和「EN」可以切换语言。分享项目链接时可用 `lang=zh-CN` 或 `lang=en` 指定显示语言，保留链接的其他查询参数。
+- 默认托管目录为 `${XDG_DATA_HOME:-$HOME/.local/share}/tenon-skill`。可指定 `TENON_SKILL_HOME` 使用独立位置。`core` 与 `panel` 从 Shealizon 的 GitHub 公开仓库下载固定提交，pip 校验归档摘要，在同一环境安装 0.21.0 版的核心与可选面板。首次构建还需获取构建依赖。重复安装会复用相同版本。
+- 首次打开面板时，浏览器首选语言为中文则显示简体中文，其他语言显示英文。之后在「设置」中切换。分享项目链接时可用 `lang=zh-CN` 或 `lang=en` 指定显示语言，保留链接的其他查询参数。
 - 核心默认在 `${XDG_STATE_HOME:-$HOME/.local/state}/tenon` 管理研究项目。演示单独放在托管目录的 `demo` 下，每次执行 `demo` 都新建一个运行。保留项目数据，更新环境与清理数据分开处理。
 - 若本机已有可用的 Lean 和 Lake 且版本匹配，可以直接跳到示例。`lean` 会复用 Elan 管理的 4.35.0，缺少时通过 [Elan](https://github.com/leanprover/elan) 安装指定工具链，保持默认工具链与 shell 配置不变。工具链下载不是模型请求。
 
@@ -21,5 +21,5 @@
 
 - 直接提交本地 Lean 证明和查看历史无需启动 Tenon 的模型任务。`doctor --json` 的 `ok=false` 可能仅表示 Codex 尚未登录，按 `lean`、`lake`、`codex`、`login` 或 `api_hosts` 分项处理。
 - 已配置模型时沿用项目设置。选择 Codex CLI 时用 `codex login status` 核实登录，必要时请用户在登录页面完成身份验证。可通过 `TENON_CODEX` 或 `start --codex` 指定已有可执行文件。
-- 用户选择自定义 API 时，打开 `tenon monitor --interactive --detach --json`，引导其在本机模型设置中添加连接、测试并选为默认，随后创建使用该连接的新运行。Linux 上密钥存储需要可用的 Secret Service 与 `secret-tool`。不要让用户把密钥贴进对话、命令行、仓库或日志。
+- 用户选择自定义 API 时，打开 `tenon monitor --interactive --detach --json`，引导其在「设置 → 账号与模型」中添加连接、测试并选为默认，随后创建使用该连接的新运行。Linux 上密钥存储需要可用的 Secret Service 与 `secret-tool`。不要让用户把密钥贴进对话、命令行、仓库或日志。
 - 自动协作会向所选提供方发送相关数学材料。优先使用用户允许的输入范围和预算。`--owner human` 说明委托方式，`resume` 仍会启动自动任务。只做本地验证时使用 `demo`、手动工作流或离线角色 API。

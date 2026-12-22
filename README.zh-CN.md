@@ -27,7 +27,7 @@
 | 接着上次做 | 找出上次的运行，先看看卡在哪一步、还剩多少预算，再继续证明。 |
 | 核对结果 | 列出每个原始命题对应的 Lean 声明和实际用到的引理，标出还需要对照论文复核的陈述。 |
 
-自动证明可以使用已登录的 Codex CLI。要用 API，打开交互面板，在「Pilot 设置 → 模型连接」中添加连接，再到「默认模型」选择系统连接和模型。Tenon 会把相关数学材料发给你选定的服务商并使用模型额度。详见[环境与模型连接](skills/tenon/references/setup.md)。
+自动证明可以使用已登录的 Codex CLI。要用 API，打开交互面板，在「设置 → 账号与模型」中添加连接，再打开「默认与角色模型」选择连接和模型。Tenon 会把相关数学材料发给你选定的服务商并使用模型额度。详见[环境与模型连接](skills/tenon/references/setup.md)。
 
 ## 把 Skill 装进你的智能体
 
@@ -59,7 +59,7 @@ demo=$(python3 "$setup" demo)
 printf '%s\n' "$demo"
 ```
 
-`core` 安装 Tenon 0.18.0。`lean` 通过 Elan 复用或安装 Lean 4.35.0 和 Lake。每次执行 `demo` 都会在单独的示例目录中新建一次运行。看到 `"accepted": true` 后，在终端保存这次运行的数据目录 `home` 和编号 `id`，方便稍后打开同一份证明。
+`core` 安装 Tenon 0.21.0。`lean` 通过 Elan 复用或安装 Lean 4.35.0 和 Lake。每次执行 `demo` 都会在单独的示例目录中新建一次运行。看到 `"accepted": true` 后，在终端保存这次运行的数据目录 `home` 和编号 `id`，方便稍后打开同一份证明。
 
 ```sh
 home=$(python3 -c 'import json, sys; print(json.loads(sys.argv[1])["home"])' "$demo")
@@ -73,9 +73,9 @@ python3 "$setup" panel
 python3 "$setup" cli monitor --home "$home" --run "$id" --open
 ```
 
-浏览器会以只读方式打开刚才的示例。面板默认显示英文，点顶栏的「中文」切换为简体中文，点「EN」切回英文。在终端按 Ctrl+C 即可关闭本地服务，证明仍保存在原目录中。想和 Pilot 一起开始新项目时，运行 `python3 "$setup" cli monitor --interactive --open`。
+浏览器会以只读方式打开刚才的示例。首次打开时，面板根据浏览器语言显示简体中文或英文。可在「设置」中切换语言。在终端按 Ctrl+C 即可关闭本地服务，证明仍保存在原目录中。想和 Pilot 一起开始新项目时，运行 `python3 "$setup" cli monitor --interactive --open`。
 
-安装脚本分别锁定核心和可选面板（0.18.3）的 GitHub 提交，并核对下载文件的 SHA-256 摘要。
+安装脚本分别锁定核心和可选面板（0.21.0）的 GitHub 提交，并核对下载文件的 SHA-256 摘要。
 
 ## 接入其他 Agent
 
