@@ -16,7 +16,13 @@ SCRIPT = Path(__file__).resolve().parents[1] / "skills/tenon/scripts/bootstrap.p
 
 def check(panel):
     with tempfile.TemporaryDirectory(prefix="tenon test ") as tmp:
-        env = dict(os.environ, TENON_SKILL_HOME=tmp, TENON_HOME=str(Path(tmp) / "research"))
+        env = dict(
+            os.environ,
+            TENON_SKILL_HOME=tmp,
+            TENON_HOME=str(Path(tmp) / "research"),
+            TENON_CODEX="/usr/bin/false",
+            CODEX_HOME=str(Path(tmp) / "account"),
+        )
 
         def invoke(*args):
             result = subprocess.run(
@@ -34,6 +40,23 @@ def check(panel):
         assert set(base["packages"]) == {"tenon-lean"}
         assert invoke("core")["packages"] == base["packages"]
         assert any(t["name"] == "proof.edit" for t in invoke("cli", "tools", "--all", "--json"))
+        # Reuse the core-only installation from a different, empty skill home.
+        # No dependency discovery or implicit Desktop launch via bare "tenon".
+        other = Path(tmp) / "uninstalled"
+        isolated = dict(
+            env,
+            TENON_SKILL_HOME=str(other),
+            PATH=str(Path(base["managed"]) / "bin") + os.pathsep + env["PATH"],
+        )
+        isolated.pop("TENON_WHEELHOUSE", None)
+
+        def discover(*args):
+            return subprocess.check_output([sys.executable, SCRIPT, *args], cwd=tmp, env=isolated, text=True)
+
+        assert json.loads(discover("check"))["existing_cli"]
+        assert "--help" in discover("cli")
+        assert json.loads(discover("cli", "tools", "--all", "--json"))
+        assert not other.exists()
         if not base["installed_in_elan"]:
             raise SystemExit("The smoke test requires the pinned Lean toolchain in Elan.")
         invoke("lean")
@@ -47,7 +70,7 @@ def check(panel):
         if not panel:
             return
         installed = invoke("panel")["packages"]
-        assert installed == {"tenon-lean": "0.21.0", "tenon-panel": "0.21.0"}
+        assert installed == {"tenon-lean": "0.22.0", "tenon-panel": "0.22.0"}
         assert invoke("panel")["packages"] == installed
         server = invoke("cli", "monitor", *target, "--detach", "--json")
         try:

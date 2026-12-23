@@ -1,35 +1,39 @@
 ---
 name: tenon
-description: 帮助用户安装、配置和使用 Tenon 多 Agent Lean 4 证明框架。适用于用 Tenon 试跑示例、把数学问题或 TeX 论文交给多个 Agent、接入已有 Lake 工程、控制预算、查看证明 DAG、打开 Tenon Panel、续跑与核对交付。Use for Tenon setup, local Lean proof demos, agent orchestration, project monitoring and recovery.
+description: 通过 Tenon 核心操作 Lean 证明、Pilot、文献、预设与交付，按需打开 Tenon Panel。适用于用 Tenon 试跑示例、把数学问题或 TeX 论文交给多个 Agent、接入已有 Lake 工程、控制预算、查看证明 DAG、打开 Tenon Panel、续跑与核对交付。Use for Tenon CLI, headless Pilot, Lean proofs, research libraries, recovery, exports and optional desktop access.
 ---
 
 # Tenon
 
 用用户的语言围绕研究目标工作。替用户完成下载、检查、启动和核对。每次只提出影响下一步的选择，已给出的题目、路径、模型或预算直接沿用。优先说明数学进度、资源消耗和需要用户决定的事项。
 
-## 先判断用户在哪一步
+## 选择入口
 
-- 已有运行或链接，直接读状态。只查进度、打开面板或续跑时沿用原来的数据目录和运行 ID，跳过示例。链接只取用户指定的本机服务。
-- 初次体验，从本机检查和一个无需模型的证明开始。想直接做研究时按实际题目准备环境，无需额外建示例项目。
-- 用户只问方法、命令或实验，直接解答。更多接口见 [Agent 操作手册](references/agent.md)。
-- 机器没有终端访问能力时，明确哪些步骤需由本机智能体执行，给出一条可转发的请求。
+把 `S` 设为本文件所在目录的绝对路径。从用户工作目录执行命令，保留题面和项目相对路径的语义。使用 macOS 或 Linux、Python 3.9+。缺少 Python、venv 或指定本地安装包时见[环境指引](references/setup.md)。
 
-## 安装与首次核验
+- **默认使用核心**。先用 `check` 发现已有 CLI。已有合适的 `tenon` 时直接复用，缺少时用 `core`。查询设置、使用 Pilot、导入文献、核验和导出均可独立完成。执行明确的子命令，避免无参数调用 `tenon` 时拉起桌面。
+- **已有项目、链接或运行 ID**，沿用原数据目录和 ID，直接查询。只看进度或复核时使用只读模式。已有可用 CLI 时先复用，避免创建额外的研究项目。
+- **只问方法或命令**，直接解答。没有本机终端时，说明限制并给一条可转给本机智能体的请求。
 
-把 `S` 设为本文件所在目录的绝对路径。命令从用户工作目录执行，保留题面和项目的相对路径语义。先运行 `python3 "$S/scripts/bootstrap.py" check`。需要 macOS 或 Linux、Python 3.9+。缺少 Python、venv、Elan 或需要沿用已有安装时按[环境指引](references/setup.md)处理。
-
-按需执行以下步骤，每一步检查退出状态。仅安装核心时执行到 `core` 即可。
+## 核心与本地示例
 
 ```sh
+python3 "$S/scripts/bootstrap.py" check
 python3 "$S/scripts/bootstrap.py" core
 python3 "$S/scripts/bootstrap.py" lean
 python3 "$S/scripts/bootstrap.py" demo
 ```
 
-- `core` 把固定版本装进独立虚拟环境。`lean` 检查 Lean 和 Lake，必要时下载 Elan 和 Lean 4.35.0。首次下载 Lean 较大，已有合适工具链时先复用。仅查询工具或管理计划时可省略 Lean。
-- `demo` 通过本机 API 提交 `rfl`，直接完成自然数加零的 Lean 核验。记录输出的 `home`、`id` 和 `accepted`。只在 `accepted=true` 时告诉用户证明已通过。若用户要求停在准备阶段，改用下面的 `start --paused`。
-- 后文 `tenon 参数…` 在托管环境中等价于 `python3 "$S/scripts/bootstrap.py" cli 参数…`。跨轮次保留同一 `TENON_SKILL_HOME`。`TENON_HOME` 指向实际研究数据，两者用途不同。
-- 首次体验成功后可问「示例已通过。接下来用你的题目，还是先在面板里看看证明？」如果已有明确下一步，直接继续。
+- 根据目标逐步执行并检查退出状态。`check` 只读检测。`core` 安装固定版本核心。仅管理计划或查询工具时到此为止。
+- `lean` 检查 Lean 和 Lake，必要时下载 Elan 和 Lean 4.35.0。首次下载较大，优先复用已有工具链。
+- `demo` 通过本机 API 提交 `rfl`，核验自然数加零的 Lean 证明。每次会创建独立示例，记录输出的 `home`、`id` 和 `accepted`。只在 `accepted=true` 时报告通过。用户已有题目时直接做该题。
+- 后文 `tenon 参数…` 在托管环境中等价于 `python3 "$S/scripts/bootstrap.py" cli 参数…`。`TENON_SKILL_HOME` 指向托管程序目录，`TENON_HOME` 指向研究数据。
+
+## 工作区操作
+
+用 `tenon connection list --json` 检查当前连接，`tenon settings show --json` 查询默认设置。用 `tenon pilot list --json` 查工作区对话，项目内附上 `--run "$id"`。用户授权模型调用后，可用 `tenon pilot ask "$question" --file "$file" --json` 发送问题和附件。需要委托时先核对提议、项目范围和预算。保存线程与提议编号，确认并启动用 `tenon pilot confirm "$proposal" --thread "$thread" --start --json`。中断后先查询同一线程和项目，避免重复提交。
+
+文献、预设、依赖和导出使用[Agent 操作手册](references/agent.md)中的核心命令。现有 CLI 未提供新接口时，先检查 `--help` 并使用配套的新版核心。不要自动安装面板。
 
 ## 做研究
 
@@ -39,15 +43,27 @@ python3 "$S/scripts/bootstrap.py" demo
 4. 自动运行时先设置约定预算，再用 `tenon resume --run "$id" --json`。用 `status` 和 `review` 核对进度。报告当前结论、最近的进展与受阻原因，按用户请求监控到约定节点。暂停、等待决策、失败和完成各自处理。
 5. 完成后读 `tenon delivery show --run "$id" --json`。明确哪些结论已证、已反驳、受阻或待处理。整体验收看 `accepted`，原文复核另看 `validation`。交付运行 ID、可读的结果和用户需要的源码或报告位置。
 
-## 按需开启面板
+## 按需打开交互面板
 
-在首次证明启动或示例通过后提示一次「可以在本机查看证明图和运行回放，需要我现在打开吗？」用户已要求面板时直接办理，明确不需要时省略。只有选择面板、Pilot 或需要其功能时才下载。
+用户明确要求图形界面、交互面板或桌面链接时，使用下方命令。
+
+```sh
+python3 "$S/scripts/bootstrap.py" open
+```
+
+这条命令复用兼容的桌面命令，或安装核心和面板后打开本机服务。再次运行会唤起同一工作区的服务。指定工作区时追加 `--home "$home"`，定位项目再加 `--run "$id"`。无图形环境或只需要链接时使用 `--no-browser`。核对退出码与返回的 `url`，访问该本机地址确认页面可用，再把链接交给用户。只在已确认浏览器实际可见时报告已打开。
+
+首次配置引导用户在本机完成依赖检测、登录和运行偏好。仅请求启动时无需跑示例、发送 Pilot 消息或启动自动证明。打开网页遇到问题时，运行 `python3 "$S/scripts/bootstrap.py" status` 找回链接。用户要求关闭时，使用同一工作区的 `stop`，保留项目和独立证明任务。
+
+## 打开项目的只读面板
+
+用户要求可视化查看证明图或运行回放时，优先复用同一项目的可用只读链接。需要安装并启动只读面板时执行下方命令。
 
 ```sh
 python3 "$S/scripts/bootstrap.py" panel
 python3 "$S/scripts/bootstrap.py" cli monitor --home "$home" --run "$id" --detach --json
 ```
 
-示例用 `demo` 返回的 `home`。真实项目沿用原 `TENON_HOME` 或原 `--home`，使用默认目录时省略 `--home "$home"`。将返回的 `url` 作为可点击链接，核对页面加载。要求打开时加 `--open` 或用浏览器打开。同一服务可复用。查看进度默认只读。需要和 Pilot 对话、配置模型、控制运行或导出时使用 `--interactive`。只调整预算可用 `--edit-budget`。面板可在运行中加入。
+示例用 `demo` 返回的 `home`。真实项目沿用原 `TENON_HOME` 或原 `--home`，使用默认目录时省略 `--home "$home"`。将返回的 `url` 作为可点击链接，核对页面加载。要求打开时加 `--open` 或用浏览器打开。只调整预算可用 `--edit-budget`。面板可在运行中加入。
 
 详细命令、模型配置、预算、异常恢复和导出按需读取[环境指引](references/setup.md)和[Agent 操作手册](references/agent.md)。
