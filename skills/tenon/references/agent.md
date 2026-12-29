@@ -13,7 +13,13 @@
 | 已有计划 | `tenon start --plan "$plan" --paused --json` |
 | 查看运行和清单 | `tenon status --run "$id" --json`、`tenon scope show --run "$id" --json` |
 
-使用返回对象中的 `id`。新问题刚创建时 `scope show` 可以为空，Owner 接手后再核对。对原始 TeX 和已有工程使用独立副本。由用户给出 PDF 时，可经面板导入后与 Pilot 确认范围。CLI 的 `--paper` 接受 TeX。
+使用返回对象中的 `id`。新问题刚创建时 `scope show` 可以为空，Owner 接手后再核对。对原始 TeX 和已有工程使用独立副本。PDF 可用 `tenon reference upload --run "$id" --file "$pdf" --json` 作为参考资料导入。委托新项目时使用 `tenon project create --problem "$scope" --file "$pdf" --json`，省略 `--start` 保持暂停。CLI 的 `--paper` 接受 TeX。
+
+## 文献、预设与依赖
+
+- 工作区文献用 `tenon reference shelf --json` 查询，项目资料用 `tenon reference list --run "$id" --json`。只查询材料时不要调用模型。批量操作通过 `tenon reference batch --run "$id" --input - --json` 提交，例如 `{"request_id":"import-1","items":[{"action":"parse","id":"文献 ID"}]}`。用新编号表示新批次，重复请求沿用相同编号和内容。根据返回的 job 调用 `tenon reference batch_status --run "$id" --job "$job" --json` 查询逐项状态。`deep` 会消耗模型额度，重试前检查已完成项及上次的执行结果。
+- 用 `tenon preset list --json` 查看预设，`tenon preset audit --id "$preset" --version "$version" --wait --json` 核验指定快照。核验失败或无法完成隔离检查时保留原结果状态。
+- 用 `tenon graph --run "$id" --node "$goal" --dependencies --json` 查询依赖，用 `tenon library list --run "$id" --json` 查询 Lean 工程声明。
 
 ## 授权和调度
 
@@ -36,7 +42,7 @@ tenon review --run "$id" --json
 - **人工决策**。查看 `tenon decisions --run "$id" --json` 与运行状态，先说明待决问题和影响。预算耗尽时报告累计量与剩余目标，沿用用户批准的范围。
 - **安全暂停**。`tenon pause --run "$id" --after-step --wait` 等待在途步骤结束。继续同一任务使用 `resume`。
 - **异常诊断**。先执行 `tenon doctor --run "$id" --json`。核对 `issues`、`warnings` 和可恢复项。检查点由 `tenon checkpoint --run "$id"` 保存。`tenon restore --run "$id" --json` 会创建新的暂停副本。仅对用户希望修复的原运行使用 `repair`。
-- **验收**。`tenon delivery show --run "$id" --json` 中 `all_answered` 可包含反驳，`accepted` 表示原目标整体验收。对照 `items`、`counts`、`evidence` 和 `validation` 区分形式核验和原文语义复核。需要导出工程、TeX 或 PDF 时，在交互面板选中相应运行并使用导出功能。
+- **验收**。`tenon delivery show --run "$id" --json` 中 `all_answered` 可包含反驳，`accepted` 表示原目标整体验收。对照 `items`、`counts`、`evidence` 和 `validation` 区分形式核验和原文语义复核。导出已核对的工程用 `tenon export --run "$id" --format project --output "$zip" --json`。将格式设为 `tex` 或 `pdf` 并指定新路径可导出报告。
 
 ## 外部 Agent
 
