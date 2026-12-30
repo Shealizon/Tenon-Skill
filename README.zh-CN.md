@@ -4,9 +4,9 @@
 
 **通过 Codex 等能操作本机终端的智能体使用 [Tenon](https://github.com/Shealizon/Tenon/blob/main/README.zh-CN.md)。** 智能体优先复用已有命令行工具。Pilot、文献管理、证明和导出均可在未安装面板的环境中运行。
 
-[下载 0.23.0 安装包](https://github.com/Shealizon/Tenon-Skill/releases/tag/v0.23.0)。离线包附带内核和面板，在解压目录下保留相邻的 `Tenon-Skill/` 和 `wheels/`。只下载技能源码时，首次安装会从 PyPI 获取软件包。
+[下载 0.23.1 安装包](https://github.com/Shealizon/Tenon-Skill/releases/tag/v0.23.1)。离线包附带内核和面板，在解压目录下保留相邻的 `Tenon-Skill/` 和 `wheels/`。只下载技能源码时，首次安装会从 PyPI 获取软件包。
 
-安装器用 SHA-256 锁定两个 0.23.0 wheel，支持 macOS 和 Linux。Windows 请使用[原生套件](https://github.com/Shealizon/Tenon-Panel/blob/main/docs/Windows.md)。
+安装器用 SHA-256 锁定两个 0.23.1 wheel，支持 macOS 和 Linux。Windows 请使用[原生套件](https://github.com/Shealizon/Tenon-Panel/blob/main/docs/Windows.md)。
 
 ## 先试跑一个证明
 
@@ -59,7 +59,7 @@
 
 ## 命令行操作
 
-在 macOS 或 Linux 上使用带 `venv` 的 Python 3.9 及以上版本。进入 Tenon-Skill 仓库根目录。离线安装 0.23.0 时，将配套的 `wheels/` 和 `Tenon-Skill/` 放在同一目录下。要指定另一份可信的本地安装包，把 `TENON_WHEELHOUSE` 设为存放 wheel 和 `SHA256SUMS` 的目录绝对路径。
+在 macOS 或 Linux 上使用带 `venv` 的 Python 3.9 及以上版本。进入 Tenon-Skill 仓库根目录。离线安装 0.23.1 时，将配套的 `wheels/` 和 `Tenon-Skill/` 放在同一目录下。要指定另一份可信的本地安装包，把 `TENON_WHEELHOUSE` 设为存放 wheel 和 `SHA256SUMS` 的目录绝对路径。
 
 ```sh
 setup=skills/tenon/scripts/bootstrap.py

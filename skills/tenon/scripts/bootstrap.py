@@ -14,7 +14,7 @@ import tempfile
 import venv
 from pathlib import Path
 
-VERSION = "0.23.0"
+VERSION = "0.23.1"
 TOOLCHAIN = "leanprover/lean4:v4.35.0"
 SCRIPT = Path(__file__).resolve().parent
 WHEELS = {

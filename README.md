@@ -4,9 +4,9 @@
 
 **Use [Tenon](https://github.com/Shealizon/Tenon) from Codex or another agent with terminal access.** The agent checks for an existing Tenon CLI first. Pilot, document management, proof runs and exports work without a panel.
 
-[Download the 0.23.0 installer](https://github.com/Shealizon/Tenon-Skill/releases/tag/v0.23.0). Keep `Tenon-Skill/` and `wheels/` together when using the offline bundle. With only the skill sources, the installer can fetch matching packages from PyPI.
+[Download the 0.23.1 installer](https://github.com/Shealizon/Tenon-Skill/releases/tag/v0.23.1). Keep `Tenon-Skill/` and `wheels/` together when using the offline bundle. With only the skill sources, the installer can fetch matching packages from PyPI.
 
-The bundled installer pins both 0.23.0 wheels by SHA-256. It runs on macOS and Linux. For Windows, use the [native kit](https://github.com/Shealizon/Tenon-Panel/blob/main/docs/Windows.md).
+The bundled installer pins both 0.23.1 wheels by SHA-256. It runs on macOS and Linux. For Windows, use the [native kit](https://github.com/Shealizon/Tenon-Panel/blob/main/docs/Windows.md).
 
 ## Try a proof first
 
@@ -59,7 +59,7 @@ Other local agents can read [SKILL.md](skills/tenon/SKILL.md) directly. Keep `sc
 
 ## Use the terminal
 
-From a checkout of Tenon-Skill, use Python 3.9+ with `venv` on macOS or Linux. For an offline 0.23.0 installation, keep the supplied `wheels/` beside `Tenon-Skill/`. To point at a different trusted folder with wheels and `SHA256SUMS`, set `TENON_WHEELHOUSE` to its absolute path.
+From a checkout of Tenon-Skill, use Python 3.9+ with `venv` on macOS or Linux. For an offline 0.23.1 installation, keep the supplied `wheels/` beside `Tenon-Skill/`. To point at a different trusted folder with wheels and `SHA256SUMS`, set `TENON_WHEELHOUSE` to its absolute path.
 
 ```sh
 setup=skills/tenon/scripts/bootstrap.py

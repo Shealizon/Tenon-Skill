@@ -70,7 +70,7 @@ def check(panel):
         if not panel:
             return
         installed = invoke("panel")["packages"]
-        assert installed == {"tenon-lean": "0.23.0", "tenon-panel": "0.23.0"}
+        assert installed == {"tenon-lean": "0.23.1", "tenon-panel": "0.23.1"}
         assert invoke("panel")["packages"] == installed
         server = invoke("cli", "monitor", *target, "--detach", "--json")
         try:
